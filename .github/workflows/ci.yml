@@ -5,9 +5,13 @@ on:
     tags:
       - 'v*'
     branches:
-      - '**'
+      - main      # a branch is tested by its pull request; without one, start this by hand
   pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   test:
